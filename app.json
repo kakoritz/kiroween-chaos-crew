@@ -1,0 +1,79 @@
+{
+  "name": "haunt",
+  "version": "0.2.0",
+  "displayName": "Kiroween Chaos",
+  "description": "Stress-test any agent workflow with chaos engineering: test one reusable block alone, chain blocks, see which block broke the chain, and get a graded what-if or a hardening spec. Runs on its own: one bundled MCP server, no checkout needed.",
+  "author": "kakoritz",
+  "minKiroCrewVersion": "0.1.0",
+  "tags": [
+    "testing",
+    "resilience",
+    "chaos",
+    "agents"
+  ],
+  "highlights": [
+    "Test a block alone, then chain blocks and see which block broke the chain (haunt_blocks, haunt_chain)",
+    "Model-based what-if of any haunt.yaml with a grade and the parts to add (haunt_lab)",
+    "Reviewer agent turns a run into a postmortem and a hardening spec; nothing is applied for you",
+    "Runs offline: one bundled server, network off, local files only"
+  ],
+  "defaultEnabled": false,
+  "platform": {
+    "os": [
+      "macos",
+      "linux",
+      "windows"
+    ]
+  },
+  "skills": [
+    "skills/stress-test-my-workflow",
+    "skills/build-and-test-a-chain"
+  ],
+  "agents": [
+    "agents/reviewer.json"
+  ],
+  "mcpServers": {
+    "haunt": {
+      "command": "node",
+      "args": [
+        "server/haunt-mcp.mjs"
+      ],
+      "autoApprove": [
+        "haunt_define",
+        "haunt_blocks",
+        "haunt_chain",
+        "haunt_lab",
+        "haunt_report"
+      ]
+    }
+  },
+  "permissions": {
+    "api": [],
+    "events": [],
+    "network": false,
+    "storage": true
+  },
+  "dependencies": {
+    "commands": [
+      "node"
+    ]
+  },
+  "ui": {
+    "pages": [
+      {
+        "route": "/apps/haunt",
+        "label": "Kiroween Chaos Arena",
+        "icon": "Ghost",
+        "entry": "page/index.html"
+      }
+    ]
+  },
+  "useCases": [
+    "Find which step of your workflow double-charges, drops or repeats work, before the world does.",
+    "Compose a workflow from reusable blocks and see which block breaks it.",
+    "Get a hardening spec for the failing stage and re-run to compare grades."
+  ],
+  "configuration": [
+    "Nothing to set up. The server runs from the app folder with node. For haunt_sweep and haunt_ramp (real bot runs), set HAUNT_ROOT to a Kiroween Chaos checkout. Nothing is installed or enabled automatically."
+  ]
+}
